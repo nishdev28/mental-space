@@ -68,9 +68,7 @@ export function Footer() {
           <div className="border-l border-cream/25 pl-5">
             <p className="text-sm font-bold">Crisis support</p>
             <p className="mt-3 text-sm leading-6">
-              <strong>Tele-MANAS: <a href="tel:14416" className="underline">14416</a></strong>
-              <br />
-              For mental health support in India. If you are in immediate danger, call emergency services.
+              <strong>[HELPLINE PLACEHOLDER]</strong>
             </p>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { formatDateKey, formatSlotTime, getNextWeekdays } from "@/lib/data";
 import type { BookingState, Slot } from "@/lib/types";
 import { CloseIcon, CheckIcon } from "../Icons";
 import { RadioCard } from "./RadioCard";
+import type { AssessmentAnswers } from "@/lib/assessments";
 
 const concerns = [
   { label: "I've been feeling anxious or overwhelmed" },
@@ -19,7 +20,7 @@ const concerns = [
 ];
 const genders = ["Male", "Female", "Non-binary", "Prefer not to say"];
 
-export function BookingSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function BookingSheet({ open, onClose, assessmentAnswers }: { open: boolean; onClose: () => void; assessmentAnswers?: AssessmentAnswers }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [dates, setDates] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
@@ -68,7 +69,7 @@ export function BookingSheet({ open, onClose }: { open: boolean; onClose: () => 
   ];
   async function confirm() {
     if (!chosenSlot?.available) { setSlotTaken(true); return; }
-    const result = await bookSlot(state.details);
+    const result = await bookSlot({ ...state.details, ...(assessmentAnswers ? { assessmentAnswers } : {}) });
     setBookingId(result.bookingId);
     dispatch({ type: "STEP", step: 6 });
   }
@@ -128,7 +129,8 @@ function StepFrame({ children, onBack, onContinue, disabled = false, continueTex
 }
 
 const initialState: BookingState = { step: 1, details: { whoFor: "", concern: "", otherConcern: "", gender: "", name: "", email: "", phone: "", slotId: "" } };
-function reducer(state: BookingState, action: { type: "STEP"; step: BookingState["step"] } | { type: "DETAIL"; key: keyof BookingState["details"]; value: string; clear?: keyof BookingState["details"] }): BookingState {
+type EditableBookingField = Exclude<keyof BookingState["details"], "assessmentAnswers">;
+function reducer(state: BookingState, action: { type: "STEP"; step: BookingState["step"] } | { type: "DETAIL"; key: EditableBookingField; value: string; clear?: EditableBookingField }): BookingState {
   if (action.type === "STEP") return { ...state, step: action.step };
   const details = { ...state.details, [action.key]: action.value };
   if (action.clear) details[action.clear] = "";

@@ -20,5 +20,5 @@ export function StickyCta() {
   }, []);
 
   if (!visible) return null;
-  return <div className="fixed inset-x-0 bottom-0 z-50 border-t border-plum/10 bg-cream px-4 pb-[calc(.75rem+env(safe-area-inset-bottom))] pt-3 sm:hidden"><button onClick={openBooking} className="min-h-12 w-full rounded-button bg-purple px-5 font-bold text-cream transition-colors hover:bg-plum">Book a free call</button></div>;
+  return <div className="fixed inset-x-0 bottom-0 z-50 border-t border-plum/10 bg-cream px-4 pb-[calc(.75rem+env(safe-area-inset-bottom))] pt-3 sm:hidden"><button onClick={() => openBooking()} className="min-h-12 w-full rounded-button bg-purple px-5 font-bold text-cream transition-colors hover:bg-plum">Book a free call</button></div>;
 }

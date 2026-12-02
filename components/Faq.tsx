@@ -6,7 +6,7 @@ import { ChevronDown } from "./Icons";
 export function Faq() {
   const faqs = [
     ["How much does therapy cost?", "Pricing depends on the therapist and format. We confirm the cost clearly after your free call."],
-    ["How do online sessions work?", "Your session takes place online. [Add how you receive the meeting link and what device or app you need.]"],
+    ["How do online sessions work?", "Your psychologist meets with you online by video call. [Add the approved platform and joining instructions.]"],
     ["What happens in the discovery call?", "A psychologist will call at the time you pick. The call is 15 minutes. You can ask about fit, format and next steps."],
     ["Can I change my therapist?", "Yes. If therapy is not progressing, Safe Start support can help you discuss a rematch."],
   ];

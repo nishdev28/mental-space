@@ -13,8 +13,8 @@ export function Therapists() {
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {profiles.map((profile) => (
             <figure key={profile.avatar} className="flex flex-col items-start">
-              <Image src={profile.avatar} alt="Illustrated placeholder avatar for a therapist profile" width={240} height={240} className="h-32 w-32 rounded-full" />
-              <figcaption className="mt-2 text-sm font-bold text-plum/75">Avatar placeholder</figcaption>
+              <Image src={profile.avatar} alt="Palette-coloured placeholder portrait for a therapist profile" width={680} height={850} className="aspect-4/5 w-full max-w-[340px] rounded-card object-cover" />
+              <figcaption className="mt-2 text-sm font-bold text-plum/75">Placeholder photo</figcaption>
               <div className="mt-5 max-w-md border-l-2 border-purple pl-5">
                 <h3 className="feature-heading text-plum">{profile.name}</h3>
                 <p className="mt-2 body-copy">{profile.credentials}</p>

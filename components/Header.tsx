@@ -21,11 +21,11 @@ export function Header() {
           <Dropdown label="Concerns" open={dropdown === "concerns"} onToggle={() => setDropdown(dropdown === "concerns" ? null : "concerns")} links={concernLinks} />
           <NavLink href="#couples">Couples Therapy</NavLink>
           <NavLink href="#blog">Blog</NavLink>
-          <NavLink href="#assessments">Assessments</NavLink>
+          <NavLink href="/assessments">Assessments</NavLink>
           <a href="https://substack.com" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 px-3 text-sm font-medium underline decoration-transparent underline-offset-4 hover:decoration-purple">Substack <ExternalLink className="h-4 w-4" /></a>
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={openBooking} className="min-h-11 rounded-button bg-purple px-4 text-sm font-bold text-cream transition-colors hover:bg-plum sm:px-5">Book a free call</button>
+          <button onClick={() => openBooking()} className="min-h-11 rounded-button bg-purple px-4 text-sm font-bold text-cream transition-colors hover:bg-plum sm:px-5">Book a free call</button>
           <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-plum/20 lg:hidden" aria-expanded={mobileOpen} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -51,7 +51,7 @@ export function Header() {
           <MobileLink href="#blog" onClick={() => setMobileOpen(false)}>
             Blog
           </MobileLink>
-          <MobileLink href="#assessments" onClick={() => setMobileOpen(false)}>
+          <MobileLink href="/assessments" onClick={() => setMobileOpen(false)}>
             Assessments
           </MobileLink>
           <a href="https://substack.com" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 font-bold">

@@ -13,6 +13,7 @@ export type BookingDetails = {
   email: string;
   phone: string;
   slotId: string;
+  assessmentAnswers?: Record<string, string | string[]>;
 };
 
 export type BookingState = {
